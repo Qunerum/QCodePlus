@@ -104,7 +104,9 @@ char
 	and[5] = "&&",or[5] =  "||",
 	sl[5] =  "<<",sr[5] =  ">>",
 	po[3] =  "(", pc[3] =  ")",
-	add[4] = "+", sub[4] =  "-";
+	add[4] = "+", sub[4] = "-",
+	mul[4] = "*",  di[4] =  "/",
+	dp[4] =  ":",  why[4] = "?";
 int main(int argc, char **argv) {
 	char *inp = 0, *outp = 0, *bfp = 0,
 	#if defined(_WIN32) || defined(_WIN64)
@@ -187,6 +189,10 @@ int main(int argc, char **argv) {
 		strCopy(pc,    ") ");
 		strCopy(add,   " + ");
 		strCopy(sub,   " - ");
+		strCopy(mul,   " * ");
+		strCopy(di,    " / ");
+		strCopy(dp,    " : ");
+		strCopy(why,   " ? ");
 		_add("typedef uint8_t      bool8;")
 		_add("typedef uint16_t     bool16;")
 		_add("typedef uint32_t     bool32;")

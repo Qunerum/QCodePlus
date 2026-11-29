@@ -22,16 +22,16 @@ func main()
 	println("trim:\n'", s:test, "'")
 
 	text startWith(test, x, 0, "...")
-	println("startWith: ", b:x'8)
+	println("startWith (0): ", b:x'8)
 
 	text endWith(test, x, 1, "...")
-	println("endWith: ", b:x'8)
+	println("endWith (1): ", b:x'8)
 
 	text add(test, "Abc")
 	println("add 'abc':\n'", s:test, "'")
 
 	text contains(test, x, 2, "...Abc")
-	println("contains '...Abc': ", b:x'8)
+	println("contains '...Abc' (2): ", b:x'8)
 
 	int y()
 
@@ -46,4 +46,13 @@ func main()
 
 	text replace(test, "...a", "<Hello> ")
 	println("replace '...a' -> '<Hello> ':\n'", s:test, "'")
+
+	int i()
+	str s2(16, "-2137")
+
+	text toInt(s2, i)
+	println("toInt '-2137':\n", i:i)
+
+	text isNum(s2, x, 3)
+	println("isNum (3): ", b:x'8)
 end
