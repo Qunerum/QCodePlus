@@ -205,7 +205,7 @@ int main(int argc, char **argv) {
 		if (strStartWith(l, "//")) continue;
 		for (uint i = 0; i < cmdCnt; i++) {
 			const uint cl = strLen(cmds[i].name);
-			if (strStartWith(l, cmds[i].name) && (cl == 1 || strIs(l, "end") || l[cl] == ' ' || l[cl] == '(')) {
+			if (strStartWith(l, cmds[i].name) && (cl == 1 || strIs(l, "end") || strIs(l, "else") || l[cl] == ' ' || l[cl] == '(')) {
 				parseToSingleArgv(l, cmds[i].name, argslt, &qargc);
 				if (cmds[i].handler != NULL) cmds[i].handler(qargc, argslt);
 				break;

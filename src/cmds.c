@@ -24,6 +24,8 @@ extern char
 	dp[4], why[4]; //  : ?
 
 #define a(i) argv[i]
+#define ad d++;
+#define sd { __te(d == 0, "") d--; }
 static void _pv_add(char* s, const uint len, uint* ci, uint* ai, const char m) {
 	strShiftLeft(s, len, 2);
 	const int j = strFind(s, '\'');
@@ -64,215 +66,215 @@ static void parseArg(const uint start, const uint argc, char argv[MAX_ARGS][MAX_
 #define TEXT "__qcp_text_"
 __cmd(use) { __cu(1, 1, "(<lib_name>)")
 	if (strIs(a(2), "text")) {
-		_add(VOID TEXT "addc(char* s%sconst uint l%suint* i%sconst char v%s{", co,co,co,pc) d++;
+		_add(VOID TEXT "addc(char* s%sconst uint l%suint* i%sconst char v%s{", co,co,co,pc) ad
 		_add("if%s!s%s!l%s!i%s!v%sreturn;", po,or,or,or,pc)
-		_add("if%s*i%sl%s1%s{", po,lt,sub,pc) d++;
+		_add("if%s*i%sl%s1%s{", po,lt,sub,pc) ad
 		_add("s[(*i)++]%sv;", eq)
 		_add("s[*i]%s%s;", eq,cz)
-		d--; _add("}")
-		d--; _add("}")
+		sd _add("}")
+		sd _add("}")
 
-		_add(VOID TEXT "add(char* s%sconst uint l%suint* i%sconst char* v%s{", co,co,co,pc) d++;
+		_add(VOID TEXT "add(char* s%sconst uint l%suint* i%sconst char* v%s{", co,co,co,pc) ad
 		_add("if%s!s%s!l%s!i%sreturn;", po,or,or,pc)
 		_add("if%s!v%sv%s\"(null)\";", po, pc, eq)
 		_add("while%s*v%s" TEXT "addc(s%sl%si%s*v++%s;", po,pc,co,co,co,pc)
-		d--; _add("}")
+		sd _add("}")
 
-		_add(VOID TEXT "set(char* s%sconst uint l%suint* i%sconst char* v%s{", co,co,co,pc) d++;
+		_add(VOID TEXT "set(char* s%sconst uint l%suint* i%sconst char* v%s{", co,co,co,pc) ad
 		_add("if%s!s%s!l%s!i%sreturn;", po,or,or,pc)
 		_add("s[0]%s%s;", eq,cz)
 		_add("*i%s0;", eq)
 		_add("if%s!v%sreturn;", po,pc)
 		_add(TEXT "add(s%sl%si%sv);", co,co,co)
-		d--; _add("}")
+		sd _add("}")
 
-		_add(VOID TEXT "shift(char* s%sconst uint l%suint* i%sconst int v%s{", co,co,co,pc) d++;
+		_add(VOID TEXT "shift(char* s%sconst uint l%suint* i%sconst int v%s{", co,co,co,pc) ad
 		_add("if%s!s%s!l%s!i%s!v%sreturn;", po,or,or,or,pc)
 		_add("const uint r%sv%s0%s-v%sv;", eq,lt,why,dp)
-		_add("if%sv%s0%s{", po,gt,pc) d++;
-		_add("for%sint c%s*i;%sc%s0;%sc--%s{", po,eq,sp,goe,sp,pc) d++;
+		_add("if%sv%s0%s{", po,gt,pc) ad
+		_add("for%sint c%s*i;%sc%s0;%sc--%s{", po,eq,sp,goe,sp,pc) ad
 		_add("const uint n%sc%s+%sr;", eq,sp,sp)
 		_add("if%sn%sl%s1%ss[n]%ss[c];", po,lt,sub,pc,eq)
-		d--; _add("}")
+		sd _add("}")
 		_add("for%suint c%s0;%sc%sr%sc%sl%s1;%sc++%ss[c]%s' ';", po,eq,sp,lt,and,lt,sub,sp,pc,eq)
 		_add("*i%s(*i%sr%sl%s1%s?%s*i%sr%s:%sl%s1);", eq,add,lt,sub,pc,po,add,pc,po,sub)
 		_add("s[*i]%s'\\0';", eq)
-		d--; _add("}%selse%s{", sp,sp) d++;
-		_add("if%sr%s*i%s{", po,goe,pc) d++;
+		sd _add("}%selse%s{", sp,sp) ad
+		_add("if%sr%s*i%s{", po,goe,pc) ad
 		_add("s[0]%s%s;", eq,cz)
 		_add("*i%s0;", eq)
 		_add("return;")
-		d--; _add("}")
+		sd _add("}")
 		_add("uint n%s0;", eq)
 		_add("for%suint c%sr;%sc%s*i;%sc++%ss[n++]%ss[c];", po,eq,sp,lt,sp,pc,eq)
 		_add("s[n]%s%s;", eq,cz)
 		_add("*i%sn;", eq)
-		d--; _add("}")
-		d--; _add("}")
+		sd _add("}")
+		sd _add("}")
 
-		_add(VOID TEXT "trimc(char* s%sconst uint l%suint* i%sconst %s e%sconst char c%s{", co,co,co,bool8,co,pc) d++;
+		_add(VOID TEXT "trimc(char* s%sconst uint l%suint* i%sconst %s e%sconst char c%s{", co,co,co,bool8,co,pc) ad
 		_add("if%s!s%s!l%s!i%s!e%s!c%sreturn;", po,or,or,or,or,pc)
 		_add("if%s*i%sl%s*i%sl%s1;", po,goe,pc,eq,sub)
 		_add("s[*i]%s%s;", eq,cz)
-		_add("if%se%s&%s1%s{", po,sp,sp,pc) d++;
+		_add("if%se%s&%s1%s{", po,sp,sp,pc) ad
 		_add("while%s*i%s0%ss[*i%s1]%sc%s(*i)--;", po,gt,and,sub,is,pc)
 		_add("s[*i]%s%s;", eq,cz)
-		d--; _add("}");
-		_add("if%se%s&%s2%s{", po,sp,sp,pc) d++;
+		sd _add("}");
+		_add("if%se%s&%s2%s{", po,sp,sp,pc) ad
 		_add("uint n%s0;", eq)
 		_add("while%sn%s*i%ss[n]%sc%sn++;", po,lt,and,is,pc)
-		_add("if%sn%s0%s{", po,gt,pc) d++;
+		_add("if%sn%s0%s{", po,gt,pc) ad
 		_add("uint m%s0;", eq)
-		_add("while%sn%sm%s*i%s{", po,add,lt,pc) d++;
+		_add("while%sn%sm%s*i%s{", po,add,lt,pc) ad
 		_add("s[m]%ss[n%sm];", eq,add)
 		_add("m++;")
-		d--; _add("}")
+		sd _add("}")
 		_add("s[m]%s%s;", eq,cz)
 		_add("*i%sm;", eq)
-		d--; _add("}")
-		d--; _add("}")
-		d--; _add("}")
+		sd _add("}")
+		sd _add("}")
+		sd _add("}")
 
-		_add(VOID TEXT "trim(char* s%sconst uint l%suint* i%sconst %s e%s{", co,co,co,bool8,pc) d++;
+		_add(VOID TEXT "trim(char* s%sconst uint l%suint* i%sconst %s e%s{", co,co,co,bool8,pc) ad
 		_add("if%s!s%s!l%s!i%s!e%sreturn;", po,or,or,or,pc)
 		_add("if%s*i%sl%s*i%sl%s1;", po,goe,pc,eq,sub)
 		_add("s[*i]%s%s;", eq,cz)
-		_add("if%se%s&%s1%s{", po,sp,sp,pc) d++;
+		_add("if%se%s&%s1%s{", po,sp,sp,pc) ad
 		_add("while%s*i%s0%s(s[*i%s1]%s' '%ss[*i%s1]%s'\\n'%ss[*i%s1]%s'\\t'%ss[*i%s1]%s'\\r')%s(*i)--;", po,gt,and,sub,is,or,sub,is,or,sub,is,or,sub,is,pc)
 		_add("s[*i]%s%s;", eq,cz)
-		d--; _add("}")
-		_add("if%se%s&%s2%s{", po,sp,sp,pc) d++;
+		sd _add("}")
+		_add("if%se%s&%s2%s{", po,sp,sp,pc) ad
 		_add("uint n%s0;", eq)
 		_add("while%sn%s*i%ss[n]%s(s[n]%s' '%ss[n]%s'\\n'%ss[n]%s'\\t'%ss[n]%s'\\r')%sn++;", po,lt,and,and,is,or,is,or,is,or,is,pc)
-		_add("if%sn%s0%s{", po,gt,pc) d++;
+		_add("if%sn%s0%s{", po,gt,pc) ad
 		_add("uint m%s0;", eq)
-		_add("while%sn%sm%s*i%ss[n%sm]%s{", po,add,lt,and,add,pc) d++;
+		_add("while%sn%sm%s*i%ss[n%sm]%s{", po,add,lt,and,add,pc) ad
 		_add("s[m]%ss[n%sm];", eq,add)
 		_add("m++;")
-		d--; _add("}")
+		sd _add("}")
 		_add("s[m]%s%s;", eq,cz)
 		_add("*i%sm;", eq)
-		d--; _add("}")
-		d--; _add("}")
-		d--; _add("}")
+		sd _add("}")
+		sd _add("}")
+		sd _add("}")
 
-		_add("static %s " TEXT "startWith(const char* s%sconst char* v%s{", bool8,co,pc) d++;
+		_add("static %s " TEXT "startWith(const char* s%sconst char* v%s{", bool8,co,pc) ad
 		_add("if%s!s%s!v%sreturn %s;", po,or,pc,bfa)
-		_add("while%s*v%s{", po,pc) d++;
+		_add("while%s*v%s{", po,pc) ad
 		_add("if%s*s%s*v%sreturn %s;", po,isn,pc,bfa)
 		_add("s++;")
 		_add("v++;")
-		d--; _add("}")
+		sd _add("}")
 		_add("return %s;", btr)
-		d--; _add("}")
+		sd _add("}")
 
-		_add("static %s " TEXT "endWith(const char* s%sconst uint l%sconst char* v%sconst uint vl%s{", bool8,co,co,co,pc) d++;
+		_add("static %s " TEXT "endWith(const char* s%sconst uint l%sconst char* v%sconst uint vl%s{", bool8,co,co,co,pc) ad
 		_add("if%s!s%s!v%svl%sl%sreturn %s;", po,or,or,gt,pc,bfa)
 		_add("const char* a%ss%s(l%svl);", eq,add,sub)
-		_add("while%s*v%s{", po,pc) d++;
+		_add("while%s*v%s{", po,pc) ad
 		_add("if%s*a%s*v%sreturn %s;", po,isn,pc,bfa)
 		_add("a++;")
 		_add("v++;")
-		d--; _add("}")
+		sd _add("}")
 		_add("return %s;", btr)
-		d--; _add("}")
+		sd _add("}")
 
-		_add("static %s " TEXT "contains(const char* s%sconst char* v%s{", bool8,co,pc) d++;
+		_add("static %s " TEXT "contains(const char* s%sconst char* v%s{", bool8,co,pc) ad
 		_add("if%s!s%s!v%sreturn %s;", po,or,pc,bfa)
 		_add("if%s!(*v)%sreturn %s;", po,pc,btr)
-		_add("while%s*s%s{", po,pc) d++;
+		_add("while%s*s%s{", po,pc) ad
 		_add("const char *a%ss%s*b%sv;", eq,co,eq)
-		_add("while%s*a%s*b%s*a%s*b%s{", po,and,and,is,pc) d++;
+		_add("while%s*a%s*b%s*a%s*b%s{", po,and,and,is,pc) ad
 		_add("a++;")
 		_add("b++;")
-		d--; _add("}")
+		sd _add("}")
 		_add("if%s!(*b)%sreturn %s;", po,pc,btr)
 		_add("s++;")
-		d--; _add("}")
+		sd _add("}")
 		_add("return %s;", bfa)
-		d--; _add("}")
+		sd _add("}")
 
-		_add("static int " TEXT "find(const char* s%sconst char c%s{", co,pc) d++;
+		_add("static int " TEXT "find(const char* s%sconst char c%s{", co,pc) ad
 		_add("if%s!s%sreturn -1;", po,pc)
 		_add("for%suint i%s0;%ss[i];%si++%sif%ss[i]%sc%sreturn (int)i;", po,eq,sp,sp,pc,po,is,pc)
 		_add("return -1;")
-		d--; _add("}")
+		sd _add("}")
 
-		_add(VOID TEXT "upper(char* s%s{", pc) d++;
+		_add(VOID TEXT "upper(char* s%s{", pc) ad
 		_add("if%s!s%sreturn;", po,pc)
 		_add("for%suint i%s0;%ss[i];%si++%sif%s'a'%ss[i]%ss[i]%s'z'%ss[i]%s-=%s32;", po,eq,sp,sp,pc,po,loe,and,loe,pc,sp,sp)
-		d--; _add("}")
+		sd _add("}")
 
-		_add(VOID TEXT "lower(char* s%s{", pc) d++;
+		_add(VOID TEXT "lower(char* s%s{", pc) ad
 		_add("if%s!s%sreturn;", po,pc)
 		_add("for%suint i%s0;%ss[i];%si++%sif%s'A'%ss[i]%ss[i]%s'Z'%ss[i]%s+=%s32;", po,eq,sp,sp,pc,po,loe,and,loe,pc,sp,sp)
-		d--; _add("}")
+		sd _add("}")
 
-		_add(VOID TEXT "replace(char* s%sconst uint l%suint* i%sconst char* a%sconst uint al%sconst char* b%sconst uint bl%s{", co,co,co,co,co,co,pc) d++;
+		_add(VOID TEXT "replace(char* s%sconst uint l%suint* i%sconst char* a%sconst uint al%sconst char* b%sconst uint bl%s{", co,co,co,co,co,co,pc) ad
 		_add("if%s!s%s!l%s!i%s!a%s!al%sal%sl%s!" TEXT "contains(s%sa)%sreturn;", po,or,or,or,or,or,goe,or,co,pc)
 		_add("if%s!b%sb%s\"\";", po,pc,eq)
 		_add("if%s*i%sl%s*i%sl%s1;", po,goe,pc,eq,sub)
 		_add("s[*i]%s%s;", eq,cz)
 		_add("const int d%s(int)bl%s(int)al;", eq,sub)
 		_add("uint n%s0;", eq)
-		_add("while%sn%s*i%ss[n]%s{", po,lt,and,pc) d++;
-		_add("if%s" TEXT "startWith(&s[n]%sa)%s{", po,co,pc) d++;
-		_add("if%sd%s0%s{", po,gt,pc) d++;
+		_add("while%sn%s*i%ss[n]%s{", po,lt,and,pc) ad
+		_add("if%s" TEXT "startWith(&s[n]%sa)%s{", po,co,pc) ad
+		_add("if%sd%s0%s{", po,gt,pc) ad
 		_add("uint m%s(*i%sn)%s(*i%sn)%s:%s0;", eq,gt,why,sub,sp,sp)
 		_add(TEXT "shift(&s[n]%sl%sn%s&m%sd);", co,sub,co,co)
 		_add("*i%sn%sm;", eq,add)
-		d--; _add("}%selse if%sd%s0%s{", sp,po,lt,pc) d++;
+		sd _add("}%selse if%sd%s0%s{", sp,po,lt,pc) ad
 		_add("const uint m%s(uint)(-d);", eq)
 		_add("uint o%sn%sbl;", eq,add)
-		_add("while%so%sm%s*i%ss[o%sm]%s{", po,add,lt,and,add,pc) d++;
+		_add("while%so%sm%s*i%ss[o%sm]%s{", po,add,lt,and,add,pc) ad
 		_add("s[o]%ss[o%sm];", eq,add)
 		_add("o++;")
-		d--; _add("}")
+		sd _add("}")
 		_add("s[o]%s%s;", eq,cz)
 		_add("*i%so;", eq)
-		d--; _add("}")
+		sd _add("}")
 		_add("for%suint j%s0;%sj%sbl%sn%sj%sl%s1;%sj++%ss[n%sj]%sb[j];", po,eq,sp,lt,and,add,lt,sub,sp,pc,add,eq)
 		_add("if%s*i%sn%sbl%sn%sbl%sl%s*i%sn%sbl;", po,lt,add,and,add,lt,pc,eq,add)
 		_add("s[*i]%s%s;", eq,cz)
 		_add("n%s+=%sbl;", sp,sp)
-		d--; _add("}%selse n++;", sp)
-		d--; _add("}")
-		d--; _add("}")
+		sd _add("}%selse n++;", sp)
+		sd _add("}")
+		sd _add("}")
 
-		_add("static int " TEXT "toInt(const char* s%s{", pc) d++;
+		_add("static int " TEXT "toInt(const char* s%s{", pc) ad
 		_add("if%s!s%sreturn 0;", po,pc)
 		_add("int v%s0;", eq)
 		_add("const %s n%s*s%s'-';", bool8,eq,is)
 		_add("if%sn%ss++;",po,pc)
-		_add("while%s*s%s'0'%s*s%s'9'%s{", po,goe,and,loe,pc) d++;
+		_add("while%s*s%s'0'%s*s%s'9'%s{", po,goe,and,loe,pc) ad
 		_add("v%sv%s10%s(*s%s'0');", eq,mul,add,sub)
 		_add("s++;")
-		d--; _add("}")
+		sd _add("}")
 		_add("return n%s-v%sv;", why,dp)
-		d--; _add("}")
+		sd _add("}")
 
-		_add("static %s " TEXT "isNum(const char* s%s{", bool8,pc) d++;
+		_add("static %s " TEXT "isNum(const char* s%s{", bool8,pc) ad
 		_add("if%s!s%s!(*s)%sreturn %s;", po,or,pc,bfa)
 		_add("if%s*s%s'+'%s*s%s'-'%ss++;", po,is,or,is,pc)
 		_add("%s d%s%s;", bool8,eq,bfa)
-		_add("while%s*s%s{", po,pc) d++;
-		_add("if%s!d%s(*s%s'.'%s*s%s','%s){", po,and,is,or,is,pc) d++;
-		_add("d%s1;", oe)
-		_add("s++;")
-		_add("continue;")
-		d--; _add("}")
-		_add("if%s*s%s'0'%s*s%s'9'%sreturn %s;", po,lt,or,gt,pc, bfa)
+		_add("while%s*s%s{", po,pc) ad
+		_add("if%s!d%s(*s%s'.'%s*s%s','%s){", po,and,is,or,is,pc) ad
 		_add("d%s2;", oe)
 		_add("s++;")
-		d--; _add("}")
-		_add("return (d%s&%s2)%s%s%s%s;", sp,sp,why,btr,dp,bfa)
-		d--; _add("}")
+		_add("continue;")
+		sd _add("}")
+		_add("if%s*s%s'0'%s*s%s'9'%sreturn %s;", po,lt,or,gt,pc, bfa)
+		_add("d%s1;", oe)
+		_add("s++;")
+		sd _add("}")
+		_add("return d%s&%s1;", sp,sp)
+		sd _add("}")
 
-		// _add(VOID TEXT "(char* s%s{", pc) d++;
+		// _add(VOID TEXT "(char* s%s{", pc) ad
 		// _add("")
 		// _add("")
 		// _add("")
-		// d--; _add("}")
+		// sd _add("}")
 	}
 }
 static uint8 getS(const char* s) { return
@@ -444,37 +446,38 @@ __cmd(div) { __cu(1, 1, "<name>(<value>)")
 	_add("%s%s/=%s%s;", a(1), sp, sp, a(2))
 }
 
-__cmd(if) { __cu(1, 1, "(<value>) {")
-	_add("if%s%s%s{", po, a(2), pc)
-	d++;
+__cmd(if) { __cu(1, 1, "(<value>) {") _add("if%s%s%s{", po, a(2), pc) ad }
+__cmd(else) { _ib_
+	sd _add("}%selse%s{", sp,sp) ad
 }
 __cmd(for) { __cu(2, 3, "(<var_name>, <repeat_count>)' or 'for (<var_name>, <start_at>, <end_at>)")
 	if (argc == 4) _add("for%sint %s%s0;%s%s%s%s;%s%s++%s{", po, a(2), eq, sp, a(2), lt, a(3), sp, a(2), pc)
 	else if (argc == 5) _add("for%sint %s%s%s;%si%s%s;%si++%s{", po, a(2), eq, a(3), sp, lt, a(4), sp, pc)
-	d++;
+	ad
 }
 __cmd(rep) {  __cu(1, 1, "(<repeat_count>)")
 	static uint r = 0;
 	r++;
 	uint s = 0;
 	strAddChar(a(1), sizeof(a(1)), &s, '_');
-	strAddStr(a(1), sizeof(a(1)), &s, "rep");
+	strAddChar(a(1), sizeof(a(1)), &s, '_');
+	strAddStr(a(1), sizeof(a(1)), &s, "r");
 	strAddNum(a(1), sizeof(a(1)), &s, r, 16);
 	strAddChar(a(1), sizeof(a(1)), &s, '_');
 	_add("for%suint %s%s0;%s%s%s%s;%s%s++%s{", po, a(1), eq, sp, a(1), lt, a(2), sp, a(1), pc)
-	d++;
+	ad
 }
 __cmd(func) { __cu(0, MAX_ARGS, "<func_name>([args])")
 	if (strIs(a(1), "main")) _add("int %s(%s{%s", a(1), pc, rio ? "" : "putchar(0);")
 	else _add("void %s(%s{", a(1), pc)
-	d++;
+	ad
 }
 __cmd(run) { _ic_
 	_add("extern void %s();", a(1))
 	_add("%s();", a(1))
 }
 __cmd(end) { _ib_
-	if (d > 0) d--;
+	if (d > 0) sd
 	_add("}")
 }
 const qcpc cmds[] = {
@@ -505,7 +508,8 @@ const qcpc cmds[] = {
 	_cmd(div),
 
 	_cmd(if),
-	// elif , else , while
+	_cmd(else),
+	// elif , while
 	_cmd(for),
 	_cmd(rep),
 	// end

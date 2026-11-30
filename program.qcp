@@ -1,58 +1,18 @@
 use(text)
 
 func main()
-	str test(64, "Hello")
-	for(i, 4)
-		text add(test, " ")
-		text add(test, "...")
-	end
-	println(s:test)
-	text shift(test, 2)
-	println("shift 2:\n'", s:test, "'")
-
-	text shift(test, -8)
-	println("shift -3:\n'", s:test, "'")
-
-	text trimc(test, '.', both)
-	println("trimc '.':\n'", s:test, "'")
-
-	bool8 x()
-
+	str test(64, "Hello, num is: 2137")
+	int x()
+	text find(test, x, ':')
+	add x(1)
+	mul x(-1)
+	text shift(test, x)
 	text trim(test, both)
-	println("trim:\n'", s:test, "'")
-
-	text startWith(test, x, 0, "...")
-	println("startWith (0): ", b:x'8)
-
-	text endWith(test, x, 1, "...")
-	println("endWith (1): ", b:x'8)
-
-	text add(test, "Abc")
-	println("add 'abc':\n'", s:test, "'")
-
-	text contains(test, x, 2, "...Abc")
-	println("contains '...Abc' (2): ", b:x'8)
-
-	int y()
-
-	text find(test, y, ' ')
-	println("find ' ': ", i:y)
-
-	text upper(test)
-	println("upper:\n'", s:test, "'")
-
-	text lower(test)
-	println("lower:\n'", s:test, "'")
-
-	text replace(test, "...a", "<Hello> ")
-	println("replace '...a' -> '<Hello> ':\n'", s:test, "'")
-
-	int i()
-	str s2(16, "-2137")
-
-	text toInt(s2, i)
-	println("toInt '-2137':\n", i:i)
-
-	text isNum(s2, x, 3)
-	println("isNum (3): ", b:x'8)
+	set x(0)
+	text toInt(test, x)
+	if (x == 2137)
+		println("Papież dancing[")
+	else
+		println("x is: ", i:x)
+	end
 end
