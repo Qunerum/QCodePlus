@@ -118,7 +118,7 @@ int main(int argc, char **argv) {
 		     _chkv(o, outp)
 		else _chkv(i, inp)
 		else _chkv(cc, ccp)
-		else _chkv(bfc, bfp)
+		else _chkv(bfc, bfp) // bin folder
 		else _chkf(rio)
 		else _chkf(mir)
 		else _chkf(rac)

@@ -11,8 +11,9 @@ func main()
 	set x(0)
 	text toInt(test, x)
 	if (x == 2137)
-		println("Papież dancing[")
+		println("Papież dancing")
 	else
 		println("x is: ", i:x)
 	end
 end
+
